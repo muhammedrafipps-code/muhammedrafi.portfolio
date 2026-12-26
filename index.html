@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Muhammed Rafi: Interior Designer, Architectural Detailer and 3D Visualiser.">
+  <title>Muhammed Rafi | Design Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+:root{color-scheme:light;--bg:#F8F4EE;--card:#ECE6DD;--text:#0F0F05;--muted:#655A4C;--line:#AA9E9066;--accent:#3E2614;--on:#F8F4EE}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F0F05;--card:#3E2614;--text:#F8F4EE;--muted:#AA9E90;--line:#655A4C;--accent:#AA9E90;--on:#0F0F05}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Jost,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;line-height:1.1;margin:0 0 14px;font-weight:600}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1180px,100% - 36px);margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:68px}
+.brand{font:700 20px "Cormorant Garamond",serif}
+.navlinks{display:flex;gap:26px;margin-left:auto;margin-right:20px;font-size:15px}
+.navlinks a:hover{color:var(--accent)}
+.nav-tools{display:flex;gap:8px}
+.theme-toggle,.menu,.filter{background:none;border:1px solid var(--line);border-radius:0;padding:6px 16px}
+.menu{display:none}
+
+/* HERO */
+.hero{display:block;position:relative;padding:0;background:#0F0F05}
+.hero .hero-image{position:absolute;inset:0;height:auto;min-height:0;overflow:hidden;background:var(--card)}
+.hero .hero-image>img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s,transform 6s linear}
+.hero .hero-image>img.on{opacity:1;transform:scale(1.08)}
+.hero .hero-image>video{width:100%;height:100%;object-fit:cover}
+.hero .wrap.hero-card{position:relative;z-index:1;width:min(1000px,100% - 36px);margin:0 auto;padding:90px 0;min-height:calc(100vh - 69px);min-height:calc(100svh - 69px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#F8F4EE;text-shadow:0 2px 14px #0F0F05}
+.hero h1{font-size:clamp(52px,11vw,140px);letter-spacing:0;line-height:.95}
+.role{font-size:20px;color:#F8F4EE;font-weight:600;margin:0}
+.hero-row{display:flex;flex-direction:column;align-items:center;gap:24px;margin:18px 0 0}
+.hero-row p{margin:0;max-width:540px;color:#F8F4EE}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;padding:12px 24px;border-radius:0;border:1px solid var(--accent);font-weight:600}
+.btn.primary{background:var(--accent);color:var(--on)}
+.hero .actions .btn{border-color:#F8F4EE}
+.hero .actions .btn.primary{background:#F8F4EE;color:#0F0F05;text-shadow:none}
+.cover-bar{position:absolute;right:16px;bottom:16px;z-index:2;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;color:#F8F4EE}
+.cover-bar:has(#coverTools:not([hidden])){position:relative;right:auto;bottom:auto;justify-content:center;padding:14px;background:rgba(15,15,5,.7)}
+#coverTools:not([hidden]){display:contents}
+.filter input[type=range]{vertical-align:middle;width:120px}
+
+/* SECTIONS */
+section{padding:90px 0;border-top:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;gap:12px;margin-bottom:44px}
+.section-head h2{font-size:clamp(34px,5vw,62px);letter-spacing:-.03em;margin:0}
+.section-head p{margin:0;color:var(--muted);max-width:560px}
+
+/* ABOUT & PROFILE PHOTO */
+.about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;align-items:start}
+.about-mark{position:relative;border:1px solid var(--line);border-radius:0;overflow:hidden;aspect-ratio:4/5;min-height:320px;background:color-mix(in srgb,var(--text) 3%,transparent);display:grid;place-items:center;color:var(--accent)}
+.about-mark img{width:100%;height:100%;object-fit:cover;position:relative;z-index:2}
+.about-mark .profile-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);z-index:1}
+.about-mark .profile-fallback strong{font:800 clamp(72px,11vw,120px)/1 "Cormorant Garamond",serif;color:var(--accent);display:block;margin-bottom:10px}
+.about-mark .profile-fallback span{font-size:13px;letter-spacing:.02em;opacity:.9}
+.profile-tools{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.profile-tools[hidden]{display:none}
+.profile-tools input[type="text"]{width:100%;font:inherit;font-size:14px;padding:8px 12px;background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.profile-tools .btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.profile-tools button{background:var(--card);border:1px solid var(--line);padding:7px 14px;font-size:14px}
+.about-copy h3{font-size:28px}
+.about-copy p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:22px;gap:12px;margin-top:24px}
+.stat strong{display:block;font:700 30px "Cormorant Garamond",serif}
+.stat span{color:var(--muted);font-size:14px}
+
+/* PORTFOLIO */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
+.filter.active{background:var(--text);color:var(--bg)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 18px}
+.project{cursor:pointer;min-width:0}
+.project[hidden]{display:none}
+.project-image{height:auto;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:0;background:var(--card)}
+.project-image img{transition:transform .6s}
+.project:hover img{transform:scale(1.04)}
+.photo-count{position:absolute;right:12px;bottom:12px;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:3px 12px;font-size:13px}
+.project-meta{margin-top:14px;text-align:center}
+.project h3{font-size:22px;margin:0}
+.project small{color:var(--muted);font-size:14px}
+img.image-failed{opacity:0}
+.image-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:14px}
+
+/* Walkthrough Video Styling */
+.project-video{aspect-ratio:16/9;background:#000;position:relative;overflow:hidden}
+.project-video video{width:100%;height:100%;object-fit:cover;display:block}
+.lb-stage video{max-width:100%;max-height:100%;outline:none}
+.video-badge{position:absolute;left:12px;bottom:12px;background:var(--accent);color:var(--on);padding:3px 10px;font-size:12px;font-weight:600}
+
+/* SERVICES, EXPERIENCE, SKILLS, CONTACT */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{background:var(--card);border-top:2px solid var(--accent);padding:30px;text-align:center}
+.service p{margin:0;color:var(--muted)}
+.job{display:grid;grid-template-columns:240px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line)}
+.job time{color:var(--accent);font-weight:600}
+.job h3{margin-bottom:4px}
+.job ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:0;padding:7px 16px;font-size:15px}
+.contact{background:var(--card);color:var(--text);padding:90px 0;text-align:center}
+.contact h2{font-size:clamp(44px,8vw,100px);letter-spacing:-.04em}
+.contact .btn{border-color:var(--accent)}
+.contact .btn.primary{background:var(--accent);color:var(--on)}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;margin-top:40px;border-top:1px solid var(--line);padding-top:22px}
+.link-form{display:grid;gap:10px;max-width:460px;margin:28px auto 0;text-align:left}
+.link-form[hidden]{display:none}
+.link-form input{width:100%;font:inherit;padding:10px;background:var(--bg);color:var(--text);border:1px solid var(--line)}
+footer{padding:26px 0;font-size:14px;color:var(--muted)}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:50}
+#projectLightbox.active{display:flex;flex-direction:column;gap:10px;height:100vh;height:100dvh;padding:14px;background:#0F0F05;color:#F8F4EE}
+.lb-top{display:flex;justify-content:space-between;align-items:center}
+.lb-close-btn,.lb-arrow{background:#3E2614;border:1px solid #655A4C;border-radius:0;padding:7px 18px;color:#F8F4EE}
+.lb-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lb-stage img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:pointer;transition:transform .3s}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;padding:8px 15px}
+.lb-prev{left:0}.lb-next{right:0}
+.lb-info h2{margin:0;font-size:20px}
+.lb-info p{margin:4px 0;font-size:14px;max-width:800px}
+.lb-info span{font-size:13px;color:#AA9E90}
+.lb-thumbnails{display:flex;gap:8px;overflow-x:auto;margin-top:8px}
+.lb-thumbnails img{width:70px;height:50px;flex:0 0 auto;opacity:.5;cursor:pointer}
+.lb-thumbnails img.active,.lb-thumbnails div.active{opacity:1!important;outline:2px solid #AA9E90;outline-offset:-2px}
+
+@media(max-width:900px){.projects,.services{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+  .menu{display:block}
+  .navlinks{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:18px;background:var(--bg);flex-direction:column;border-bottom:1px solid var(--line)}
+  .navlinks.open{display:flex}
+  .about-grid,.skills,.job{grid-template-columns:1fr}
+  .job{gap:6px}
+}
+@media(max-width:600px){.projects,.services{grid-template-columns:1fr}.hero .wrap.hero-card{padding:64px 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">Muhammed Rafi</a>
+      <nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+      <div class="nav-tools"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">Light mode</button><button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-image" id="cover" style="opacity: 0.6;"><img alt="Project cover" src="./static/images/93.jpg" class="on"></div>
+      <div class="cover-bar">
+        <button type="button" class="filter" id="coverPause">Pause</button>
+        <span id="coverTools" hidden="">
+          <label class="filter">Upload cover video<input type="file" id="videoFile" accept="video/*" hidden=""></label>
+          <label class="filter">Opacity <input type="range" id="coverOpacity" min="10" max="100" step="5"> <output id="opacityValue">60%</output></label>
+          <label class="filter">Upload cover images<input type="file" id="coverFile" accept="image/*" multiple="" hidden=""></label>
+          <button type="button" class="filter" id="coverSave">Save website</button>
+          <span id="coverMsg" role="status"></span>
+        </span>
+      </div>
+      <div class="wrap hero-card">
+        <h1>Muhammed Rafi</h1>
+        <p class="role">Interior Designer · Architectural Detailer · 3D Visualiser</p>
+        <div class="hero-row">
+          <p>I’m an interior and architectural designer focused on thoughtful residential spaces, clear design development and realistic visual presentations.</p>
+          <div class="actions"><a class="btn primary" href="#portfolio">Explore projects</a><a class="btn" href="#contact">Get in touch</a></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Design thinking.<br>Visual precision.</h2>
+          </div>
+          <p>A designer combining practical planning with a strong visual approach to architecture and interiors.</p>
+        </div>
+        <div class="about-grid">
+          <div>
+            <div class="about-mark" id="profileBox">
+              <div class="profile-fallback" id="profileFallback" style="display: none;">
+                <strong>MR.</strong>
+                <span>Put image in: ./static/images/profile.jpg</span>
+              </div>
+              <img id="profilePhoto" src="./static/images/profile.jpg" alt="Muhammed Rafi" style="display: block;">
+            </div>
+            <div id="profileTools" class="profile-tools" hidden="">
+              <input type="text" id="profilePathInput" value="./static/images/profile.jpg" placeholder="./static/images/profile.jpg" aria-label="Profile image path from static folder">
+              <div class="btn-row">
+                <button type="button" id="profileApply">Apply path</button>
+                <button type="button" id="profileReset">Reset default</button>
+              </div>
+              <span id="profileMsg" role="status" style="font-size:13px;color:var(--muted)">Loaded from ./static/images/profile.jpg</span>
+            </div>
+          </div>
+          <div class="about-copy">
+            <h3>Muhammed Rafi P P</h3>
+            <p>Interior Designer and Architectural Detailer from Manjeri, Malappuram, experienced in interior detailing, 3D visualisation and shop drawing preparation for residential and commercial projects.</p>
+            <p>I bring strong coordination skills, material documentation experience and a practical approach to design execution.</p>
+            <div class="stats">
+              <div class="stat"><strong>07+</strong><span>Years experience</span></div>
+              <div class="stat"><strong>2018</strong><span>Design career</span></div>
+              <div class="stat"><strong>Kerala</strong><span>Based in India</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Design portfolio.</h2>
+          </div>
+          <p>A curated presentation of architectural, residential and interior design work.</p>
+        </div>
+        <div class="filters">
+          <button class="filter active" data-filter="all">All projects</button>
+          <button class="filter" data-filter="residential">Residential</button>
+          <button class="filter" data-filter="commercial">Commercial</button>
+          <button class="filter" data-filter="walkthrough">Walkthrough</button>
+        </div>
+        <div class="projects">
+
+          <!-- SET 1 -->
+          <article class="project" data-category="commercial" data-title="AMCOR" data-subtitle="Designed for Amcor Unifab, this commercial interior pairs deep teal ceilings and warm fluted wood accents with integrated garment displays to echo the brand's precision in institutional uniform manufacturing." data-location="Malappuram · Kerala" data-video="./static/videos/amcor.mp4" data-images="./static/images/70.jpg,./static/images/71.jpg,./static/images/72.jpg,./static/images/73.jpg,./static/images/74.jpg,./static/images/75.jpg,./static/images/76.jpg,./static/images/78.jpg">
+            <div class="project-image">
+              <img src="./static/images/76.jpg" alt="AMCOR" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="photo-count">8 Photos</span>
+              <span class="video-badge">▶ Video</span>
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3>AMCOR</h3>
+                <small>Interior Design · Commercial</small>
+              </div>
+              <span class="type">08 / IMAGES + VIDEO</span>
+            </div>
+          </article>
+
+          <!-- SET 2 -->
+          <article class="project" data-category="commercial" data-title="AL SHEBA" data-subtitle="Designed for AL SHEBA, this commercial interior pairs deep teal ceilings and warm fluted wood accents with integrated garment displays to echo the brand's precision in institutional uniform manufacturing." data-location="Malappuram · Kerala" data-video="./static/videos/al-sheba.mp4" data-images="./static/images/96.jpg,./static/images/90.jpg,./static/images/91.jpg,./static/images/92.jpg,./static/images/93.jpg,./static/images/94.jpg,./static/images/95.jpg">
+            <div class="project-image">
+              <img src="./static/images/98.jpg" alt="AL SHEBA" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="photo-count">7 Photos</span>
+              <span class="video-badge">▶ Video</span>
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3>AL SHEBA</h3>
+                <small>Interior Design · Commercial</small>
+              </div>
+              <span class="type">07 / IMAGES + VIDEO</span>
+            </div>
+          </article>
+          
+          <article class="project" data-category="residential" data-title="SAFWAN RESIDENCE" data-subtitle="Modern residential sophistication crafted from travertine, brushed metal, dark timber, and raw texture." data-location="MALAPPURAM" data-video="./static/videos/safwan.mp4" data-images="./static/images/106.png,./static/images/100.png,./static/images/101.png,./static/images/102.png,./static/images/103.png,./static/images/104.png,./static/images/105.png,./static/images/107.png,./static/images/108.png,./static/images/109.png,./static/images/110.png,./static/images/111.png,./static/images/113.png">
+            <div class="project-image">
+              <img src="./static/images/106.png" alt="SAFWAN RESIDENCE" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="video-badge">▶ Video</span>
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3>SAFWAN RESIDENCE</h3>
+                <small>Interior Design · Residential</small>
+              </div>
+              <span class="type">13 / IMAGES + VIDEO</span>
+            </div>
+          </article>
+
+          <!-- WALKTHROUGH VIDEO CARD -->
+          <article class="project" data-category="walkthrough" data-title="SAFWAN RESIDENCE - WALKTHROUGH" data-subtitle="Complete 3D interior walkthrough video." data-location="Malappuram · Kerala" data-video="./static/videos/AL IZZAH  I   WALKTHROUGH.mp4" data-images="">
+            <div class="project-image project-video">
+              <video src="./static/videos/AL IZZAH  I   WALKTHROUGH.mp4" controls preload="metadata"></video>
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3>SAFWAN RESIDENCE</h3>
+                <small>3D Walkthrough Video</small>
+              </div>
+              <span class="type">VIDEO</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2>What I do.</h2></div>
+          <p>From early planning to final visual communication, supporting each stage with a considered design approach.</p>
+        </div>
+        <div class="services">
+          <div class="service"><b>01</b><h3>Interior Space Planning</h3><p>Functional interior layouts, material selection and lighting design.</p></div>
+          <div class="service"><b>02</b><h3>Architectural Design</h3><p>Residential planning, design development and architectural drafting.</p></div>
+          <div class="service"><b>03</b><h3>3D Modelling</h3><p>Architectural and interior 3D modelling for design communication.</p></div>
+          <div class="service"><b>04</b><h3>Photorealistic Rendering</h3><p>Interior and exterior visualisation with realistic materials and lighting.</p></div>
+          <div class="service"><b>05</b><h3>2D Drafting</h3><p>Clear drawings, detailing, revisions and design documentation.</p></div>
+          <div class="service"><b>06</b><h3>Design Presentation</h3><p>Visual presentations that communicate concepts and spatial intent.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2>Experience &amp; education.</h2></div>
+          <p>My professional journey and academic foundation.</p>
+        </div>
+        <div class="timeline">
+          <div class="job"><time>2021 — PRESENT</time><div><h3>Senior Interior Designer &amp; 3D Visualiser</h3><div class="company">Farsa Buildesign</div><ul><li>Develop residential and commercial interior design concepts.</li><li>Prepare 2D drawings, 3D models and photorealistic renderings.</li><li>Coordinate with clients, contractors and suppliers.</li><li>Produce detailed working drawings and material specifications.</li><li>Manage site visits and supervise execution.</li><li>Deliver projects within budget and schedule.</li></ul></div></div>
+          <div class="job"><time>MAY 2018 — 2021</time><div><h3>Junior Interior Designer</h3><div class="company">Concetto Design Co</div><ul><li>Assisted in design development and technical drawings.</li><li>Assisted in residential and commercial interior design projects.</li><li>Prepared 2D drawings and documentation in AutoCAD.</li><li>Created SketchUp and 3ds Max models, renderings and presentation material.</li></ul></div></div>
+          <div class="job"><time>2015 — 2018</time><div><h3>BSc in Interior Design</h3><div class="company">Impasto School of Interior Design, Calicut University</div></div></div>
+          <div class="job"><time>2013 — 2015</time><div><h3>Plus Two, Electronic Science</h3><div class="company">PMSA HSS, Elankur</div></div></div>
+          <div class="job"><time>2012 — 2013</time><div><h3>SSLC</h3><div class="company">PMSA HSS, Elankur</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2>Skills &amp; software.</h2></div>
+          <p>My technical strengths and tools.</p>
+        </div>
+        <div class="skills">
+          <div class="skill-group"><h3>Core competencies</h3><div class="chips"><span class="chip">Interior Design</span><span class="chip">Space Planning</span><span class="chip">Interior Detailing</span><span class="chip">3D Visualisation</span><span class="chip">Technical &amp; Shop Drawings</span><span class="chip">Material Documentation</span><span class="chip">Site Supervision</span><span class="chip">Project Coordination</span><span class="chip">Client Management</span></div></div>
+          <div class="skill-group"><h3>Software</h3><div class="chips"><span class="chip">AutoCAD</span><span class="chip">3ds Max</span><span class="chip">SketchUp</span><span class="chip">Lumion</span><span class="chip">Corona</span><span class="chip">V-Ray</span><span class="chip">D5 Render</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span></div></div>
+          <div class="skill-group"><h3>Strengths</h3><div class="chips"><span class="chip">Self-motivated</span><span class="chip">Organised</span><span class="chip">Quick decision-making</span><span class="chip">Adaptable</span><span class="chip">Creative problem solving</span><span class="chip">Team leadership potential</span></div></div>
+          <div class="skill-group"><h3>Languages</h3><div class="chips"><span class="chip">English</span><span class="chip">Malayalam</span><span class="chip">Tamil</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <h2>Have a project<br>in mind?</h2>
+          <p>Open to opportunities and collaborations in interiors, architecture and 3D visualisation.</p>
+          <a class="btn primary" href="mailto:muhammedrafipps@gmail.com">Start a conversation ↗</a>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:muhammedrafipps@gmail.com">muhammedrafipps@gmail.com</a>
+          <a href="tel:+919562288176">+91 95622 88176</a>
+          <span>Manjeri, Malappuram, Kerala</span>
+          <span id="social" style="display:contents"><a href="https://wa.me/919562288176" target="_blank" rel="noopener">WhatsApp</a></span>
+        </div>
+        <div class="link-form" id="linkForm" hidden="">
+          <label>WhatsApp number (country code cherthu)<input data-link="wa" inputmode="tel" placeholder="919876543210"></label>
+          <label>Instagram profile URL<input data-link="ig" type="url" placeholder="https://instagram.com/username"></label>
+          <label>LinkedIn profile URL<input data-link="li" type="url" placeholder="https://linkedin.com/in/username"></label>
+          <p>Fill cheythu mukalile "Save website" amarthuka.</p>
+          <button type="button" class="btn" id="linkSave">Save website</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Muhammed Rafi</span>
+      <span>Interior Design · Architectural Design · 3D Visualisation</span>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="projectLightbox" class="lightbox" aria-hidden="true">
+    <div class="lb-top">
+      <span id="lbCounter">1 / 1</span>
+      <button type="button" id="lbPlay" class="lb-close-btn">Play slideshow</button>
+      <button type="button" id="lbClose" class="lb-close-btn">Close</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" id="lbPrev" class="lb-arrow lb-prev" aria-label="Previous media">❮</button>
+      <img id="lbMainImg" src="" alt="Project image preview">
+      <video id="lbMainVideo" controls style="display:none;"></video>
+      <button type="button" id="lbNext" class="lb-arrow lb-next" aria-label="Next media">❯</button>
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-info">
+        <h2 id="lbTitle"></h2>
+        <p id="lbSubtitle"></p>
+        <span id="lbLocation"></span>
+      </div>
+      <div id="lbThumbnails" class="lb-thumbnails"></div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('projectLightbox');
+    const lbMainImg = document.getElementById('lbMainImg');
+    const lbMainVideo = document.getElementById('lbMainVideo');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbSubtitle = document.getElementById('lbSubtitle');
+    const lbLocation = document.getElementById('lbLocation');
+    const lbThumbnails = document.getElementById('lbThumbnails');
+    let currentMedia = [], currentIndex = 0;
+
+    document.querySelectorAll('.project').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.tagName === 'VIDEO') return;
+
+        const rawImages = card.getAttribute('data-images') || '';
+        const videoSrc = (card.getAttribute('data-video') || '').trim();
+
+        currentMedia = [];
+        if (videoSrc) currentMedia.push({ type: 'video', src: videoSrc });
+        rawImages.split(',').map((s) => s.trim()).filter(Boolean).forEach((src) => {
+          currentMedia.push({ type: 'image', src });
+        });
+
+        if (!currentMedia.length) return;
+        currentIndex = 0;
+        lbTitle.textContent = card.getAttribute('data-title') || '';
+        lbSubtitle.textContent = card.getAttribute('data-subtitle') || '';
+        lbLocation.textContent = card.getAttribute('data-location') || '';
+        buildThumbnails();
+        showSlide(0);
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+      });
+    });
+
+    function buildThumbnails() {
+      lbThumbnails.innerHTML = '';
+      currentMedia.forEach((item, idx) => {
+        const thumb = document.createElement(item.type === 'video' ? 'div' : 'img');
+        if (item.type === 'video') {
+          thumb.textContent = '▶ VIDEO';
+          thumb.style.cssText = 'width:70px;height:50px;flex:0 0 auto;background:#3E2614;color:#F8F4EE;display:grid;place-items:center;font-size:10px;cursor:pointer;opacity:.5;';
+        } else {
+          thumb.src = item.src;
+          thumb.loading = 'lazy';
+          thumb.alt = `Thumbnail ${idx + 1}`;
+        }
+        thumb.addEventListener('click', () => showSlide(idx));
+        lbThumbnails.appendChild(thumb);
+      });
+    }
+
+    function showSlide(index) {
+      currentIndex = (index + currentMedia.length) % currentMedia.length;
+      const item = currentMedia[currentIndex];
+
+      if (item.type === 'video') {
+        lbMainImg.style.display = 'none';
+        lbMainVideo.style.display = 'block';
+        lbMainVideo.src = item.src;
+        lbMainVideo.play().catch(() => {});
+      } else {
+        lbMainVideo.pause();
+        lbMainVideo.style.display = 'none';
+        lbMainImg.style.display = 'block';
+        lbMainImg.src = item.src;
+      }
+
+      lbCounter.textContent = `${currentIndex + 1} / ${currentMedia.length}`;
+      const thumbs = lbThumbnails.children;
+      [...thumbs].forEach((t, i) => t.classList.toggle('active', i === currentIndex));
+      if (thumbs[currentIndex]) thumbs[currentIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    lbMainImg.addEventListener('click', (e) => {
+      const r = lbMainImg.getBoundingClientRect();
+      showSlide(currentIndex + (e.clientX < r.left + r.width / 3 ? -1 : 1));
+    });
+
+    const lbPlay = document.getElementById('lbPlay');
+    let lbTimer = null;
+    function stopSlides() { clearInterval(lbTimer); lbTimer = null; lbPlay.textContent = 'Play slideshow'; }
+    lbPlay.addEventListener('click', () => {
+      if (lbTimer) return stopSlides();
+      lbPlay.textContent = 'Pause';
+      lbTimer = setInterval(() => showSlide(currentIndex + 1), 3000);
+    });
+
+    let touchStartX = 0, touchStartY = 0;
+    const lbStage = document.querySelector('#projectLightbox .lb-stage');
+    lbStage.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    lbStage.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) showSlide(currentIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    function closeLightbox() {
+      stopSlides();
+      lbMainVideo.pause();
+      lbMainVideo.src = '';
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('lbPrev').addEventListener('click', () => showSlide(currentIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => showSlide(currentIndex + 1));
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'ArrowRight') showSlide(currentIndex + 1);
+      if (e.key === 'ArrowLeft') showSlide(currentIndex - 1);
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+  <script>
+    const menu = document.getElementById('menu'), nav = document.getElementById('navlinks');
+    menu.addEventListener('click', () => { const opened = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(opened)); });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
+    document.querySelectorAll('.filter[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project').forEach(p => p.hidden = btn.dataset.filter !== 'all' && p.dataset.category !== btn.dataset.filter);
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const themeToggle = document.getElementById('themeToggle');
+    let savedTheme; try { savedTheme = localStorage.getItem('mr-portfolio-theme'); } catch (e) {}
+    if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    function updateThemeButton() {
+      const isLight = document.documentElement.dataset.theme === 'light';
+      themeToggle.textContent = isLight ? 'Dark mode' : 'Light mode';
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+    updateThemeButton();
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('mr-portfolio-theme', next); } catch (e) {}
+      updateThemeButton();
+    });
+
+    document.querySelectorAll('.project-image img').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.classList.add('image-failed');
+        const host = img.parentElement;
+        if (host && !host.querySelector('.image-fallback')) {
+          const fallback = document.createElement('div');
+          fallback.className = 'image-fallback';
+          fallback.textContent = 'Image unavailable · check ./static/images/';
+          host.appendChild(fallback);
+        }
+      }, { once: true });
+    });
+  </script>
+
+  <script type="application/json" id="coverData">{"opacity":60,"links":{"wa":"919562288176","ig":"","li":""},"video":"","images":["./static/images/61.jpg","./static/images/1.jpg","./static/images/42.jpg","./static/images/83.jpg","./static/images/93.jpg"],"profile":"./static/images/profile.jpg"}</script>
+  <script id="coverScript">
+  (() => {
+    const pristine = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const $ = id => document.getElementById(id);
+    const box = $('cover'), pause = $('coverPause'), msg = $('coverMsg');
+    let data = JSON.parse($('coverData').textContent), timer, video;
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function play() {
+      clearInterval(timer);
+      pause.textContent = paused ? 'Play' : 'Pause';
+      if (video) { paused ? video.pause() : video.play().catch(() => {}); return; }
+      const slides = box.querySelectorAll('img');
+      if (paused || slides.length < 2) return;
+      timer = setInterval(() => {
+        const i = [...slides].findIndex(x => x.classList.contains('on'));
+        slides[i].classList.remove('on');
+        slides[(i + 1) % slides.length].classList.add('on');
+      }, 4000);
+    }
+
+    const profileImg = $('profilePhoto');
+    const profileFallback = $('profileFallback');
+    const profilePathInput = $('profilePathInput');
+    const profileMsg = $('profileMsg');
+
+    function loadProfileFromPath(path) {
+      const clean = (path || './static/images/profile.jpg').trim();
+      data.profile = clean;
+      profilePathInput.value = clean;
+      profileImg.style.display = 'block';
+      profileFallback.style.display = 'none';
+      profileImg.onload = () => {
+        profileImg.style.display = 'block';
+        profileFallback.style.display = 'none';
+        if (profileMsg) profileMsg.textContent = 'Loaded from ' + clean;
+      };
+      profileImg.onerror = () => {
+        profileImg.style.display = 'none';
+        profileFallback.style.display = 'flex';
+        if (profileMsg) profileMsg.textContent = 'Image not found at ' + clean;
+      };
+      profileImg.src = clean;
+    }
+
+    loadProfileFromPath(data.profile || './static/images/profile.jpg');
+    $('profileApply').onclick = () => loadProfileFromPath(profilePathInput.value);
+    $('profileReset').onclick = () => loadProfileFromPath('./static/images/profile.jpg');
+
+    function show() {
+      box.textContent = ''; video = null;
+      if (data.video) {
+        video = document.createElement('video');
+        Object.assign(video, { src: data.video, muted: true, loop: true, playsInline: true });
+        video.setAttribute('muted', '');
+        box.append(video);
+      } else {
+        data.images.forEach(src => {
+          const img = new Image();
+          img.alt = 'Project cover';
+          img.onerror = () => { const was = img.classList.contains('on'); img.remove(); if (was) box.querySelector('img')?.classList.add('on'); play(); };
+          img.src = src; box.append(img);
+        });
+        box.querySelector('img')?.classList.add('on');
+      }
+      play();
+    }
+
+    const read = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); });
+    async function shrink(file) {
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, 1600 / bmp.width), c = document.createElement('canvas');
+      c.width = bmp.width * k; c.height = bmp.height * k;
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', .82);
+    }
+
+    const range = $('coverOpacity');
+    function fade() { box.style.opacity = data.opacity / 100; $('opacityValue').textContent = data.opacity + '%'; }
+    range.value = data.opacity; fade();
+    range.oninput = () => { data.opacity = +range.value; fade(); };
+    $('videoFile').onchange = e => $('coverFile').onchange(e);
+    pause.onclick = () => { paused = !paused; play(); };
+    $('coverFile').onchange = async e => {
+      const files = [...e.target.files];
+      if (!files.length) return;
+      try {
+        const v = files.find(f => f.type.startsWith('video/'));
+        if (v && v.size > 25e6) { msg.textContent = 'Video 25 MB-yil thazhe aakkuka.'; return; }
+        msg.textContent = 'Loading…';
+        Object.assign(data, v ? { video: await read(v), images: [] } : { video: '', images: await Promise.all(files.map(shrink)) });
+        show();
+        msg.textContent = 'Ready. "Save website" amarthuka.';
+      } catch (err) { msg.textContent = 'Ee file thurakkan pattiyilla. JPG, PNG, MP4 upayogikkuka.'; }
+    };
+    $('coverSave').onclick = () => {
+      const html = pristine.replace(/(<script type="application\/json" id="coverData">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(data).replace(/</g, '\u003c') + b);
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      link.download = 'index.html';
+      link.click();
+    };
+
+    function social() {
+      const out = $('social'); out.textContent = '';
+      const num = data.links.wa.replace(/\D/g, '');
+      [['WhatsApp', num && 'https://wa.me/' + num], ['Instagram', data.links.ig], ['LinkedIn', data.links.li]].forEach(([name, url]) => {
+        if (!/^https?:\/\//i.test(url)) return;
+        const a = document.createElement('a');
+        Object.assign(a, { href: url, textContent: name, target: '_blank', rel: 'noopener' });
+        out.append(a);
+      });
+    }
+    document.querySelectorAll('[data-link]').forEach(i => {
+      i.value = data.links[i.dataset.link];
+      i.oninput = () => { data.links[i.dataset.link] = i.value.trim(); social(); };
+    });
+    $('linkSave').onclick = () => $('coverSave').onclick();
+    social();
+
+    if (!/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + a.getAttribute('href').slice(7), '_blank', 'noopener');
+      }));
+    }
+    const edit = () => { $('coverTools').hidden = $('linkForm').hidden = $('profileTools').hidden = location.hash !== '#edit'; };
+    addEventListener('hashchange', edit); edit(); show();
+  })();
+  </script>
+</body>
+</html>
